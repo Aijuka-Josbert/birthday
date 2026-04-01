@@ -124,7 +124,75 @@
             box-shadow: 0 0 50px rgba(255, 182, 217, 0.8);
         }
 
-        /* ==================== CONFETTI/PARTICLES ==================== */
+        /* ==================== INSTRUCTION BANNER ==================== */
+        .instruction-banner {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 182, 217, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 182, 217, 0.5);
+            border-radius: 15px;
+            padding: 1.5rem;
+            max-width: 300px;
+            z-index: 600;
+            animation: slideInLeft 0.5s ease-out;
+            box-shadow: 0 8px 32px rgba(138, 43, 226, 0.3);
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .instruction-banner.hidden {
+            animation: slideOutLeft 0.5s ease-out forwards;
+        }
+
+        @keyframes slideOutLeft {
+            to {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+        }
+
+        .instruction-title {
+            color: #ffb6d9;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .instruction-content {
+            color: #e0b0ff;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .instruction-close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #ffb6d9;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .instruction-close:hover {
+            transform: scale(1.2);
+        }
         .particle {
             position: fixed;
             pointer-events: none;
@@ -813,6 +881,17 @@
         </div>
     </div>
 
+    <!-- Instruction Banner -->
+    <div class="instruction-banner" id="instructionBanner">
+        <button class="instruction-close" onclick="closeInstructions()">✕</button>
+        <div class="instruction-title">🎵 Music & Fun Guide</div>
+        <div class="instruction-content">
+            <p style="margin-bottom: 0.8rem;"><strong>🎂 Click the button above</strong> to start the celebration!</p>
+            <p style="margin-bottom: 0.8rem;"><strong>🎉 Confetti will explode</strong> and music will play automatically.</p>
+            <p><strong>🎵 Use the music button</strong> (bottom right) to pause/play.</p>
+        </div>
+    </div>
+
     <!-- Main Content -->
     <div class="main-content">
         <!-- Hero Section -->
@@ -896,7 +975,7 @@
                 <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Smile rating: 10/10 (and counting!)</p>
                 <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Kindness meter: Unlimited 💖</p>
             </div>
-            <h3 class="footer-title">Made with care for Samantha 💖</h3>
+            <h3 class="footer-title">Made for Kawambe Samantha 💖</h3>
             <p class="footer-subtitle">May your day be as beautiful as your smile, as amazing as your heart, and filled with cake! 🎂✨</p>
             <div class="footer-stars">
                 <span class="footer-star">⭐</span>
@@ -910,7 +989,7 @@
 
     <!-- Music Control -->
     <button class="music-control" id="musicControl" onclick="toggleMusic()">🎵</button>
-    <audio id="background-music" loop autoplay>
+    <audio id="background-music" loop>
         <source src="./music/Kygo - Happy Birthday (ft. John Legend).mp3" type="audio/mpeg">
     </audio>
 
@@ -935,6 +1014,12 @@
             const openingScreen = document.querySelector('.opening-screen');
             openingScreen.style.animation = 'fadeOutScreen 0.8s ease-out forwards';
 
+            // Hide instruction banner
+            const banner = document.getElementById('instructionBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+            }
+
             // Create particles
             createConfetti();
 
@@ -943,9 +1028,22 @@
                 const audio = document.getElementById('background-music');
                 if (audio) {
                     audio.volume = 0.3;
-                    audio.play().catch(e => console.log('Autoplay prevented:', e));
+                    audio.play().then(() => {
+                        isPlaying = true;
+                        document.getElementById('musicControl').classList.add('playing');
+                        document.getElementById('musicControl').textContent = '🔊';
+                    }).catch(e => {
+                        console.log('Autoplay prevented - user can click music button to start:', e);
+                    });
                 }
             }, 500);
+        }
+
+        function closeInstructions() {
+            const banner = document.getElementById('instructionBanner');
+            if (banner) {
+                banner.classList.add('hidden');
+            }
         }
 
         // ==================== CONFETTI PARTICLES ====================
@@ -1487,27 +1585,9 @@
             
             // Fun console message
             console.log('%c🎂 WELCOME TO SAMANTHA\'S MAY 8TH BIRTHDAY! 🎂', 'font-size: 18px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+            console.log('%cClick "Open Your Surprise" to start the music! 🎵', 'font-size: 14px; color: #e0b0ff;');
             console.log('%cPress Ctrl+8 for a special surprise! 🎉', 'font-size: 14px; color: #e0b0ff;');
             console.log('%cMay 8th: The day awesome was invented! ✨', 'font-size: 14px; color: #ffb6d9;');
-            
-            // Auto-load music after opening animation completes
-            setTimeout(() => {
-                const audio = document.getElementById('background-music');
-                if (audio) {
-                    audio.volume = 0.3;
-                    audio.play().catch(e => {
-                        console.log('Autoplay prevented, user interaction required');
-                        // If autoplay fails, play on first interaction
-                        document.addEventListener('click', function autoPlayOnClick() {
-                            audio.play().catch(err => console.log('Play failed:', err));
-                            document.removeEventListener('click', autoPlayOnClick);
-                        }, { once: true });
-                    });
-                    isPlaying = true;
-                    document.getElementById('musicControl').classList.add('playing');
-                    document.getElementById('musicControl').textContent = '🔊';
-                }
-            }, 5000);
         });
 
         // Auto-initialize on page load if DOM is ready
@@ -1517,6 +1597,7 @@
                 createFloatingElements();
                 
                 console.log('%c🎂 WELCOME TO SAMANTHA\'S MAY 8TH BIRTHDAY! 🎂', 'font-size: 18px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+                console.log('%cClick "Open Your Surprise" to start the music! 🎵', 'font-size: 14px; color: #e0b0ff;');
                 console.log('%cPress Ctrl+8 for a special surprise! 🎉', 'font-size: 14px; color: #e0b0ff;');
             });
         } else {
@@ -1524,25 +1605,9 @@
             createFloatingElements();
             
             console.log('%c🎂 WELCOME TO SAMANTHA\'S MAY 8TH BIRTHDAY! 🎂', 'font-size: 18px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+            console.log('%cClick "Open Your Surprise" to start the music! 🎵', 'font-size: 14px; color: #e0b0ff;');
             console.log('%cPress Ctrl+8 for a special surprise! 🎉', 'font-size: 14px; color: #e0b0ff;');
             console.log('%cMay 8th: The day awesome was invented! ✨', 'font-size: 14px; color: #ffb6d9;');
-            
-            setTimeout(() => {
-                const audio = document.getElementById('background-music');
-                if (audio) {
-                    audio.volume = 0.3;
-                    audio.play().catch(e => {
-                        console.log('Autoplay prevented, user interaction required');
-                        document.addEventListener('click', function autoPlayOnClick() {
-                            audio.play().catch(err => console.log('Play failed:', err));
-                            document.removeEventListener('click', autoPlayOnClick);
-                        }, { once: true });
-                    });
-                    isPlaying = true;
-                    document.getElementById('musicControl').classList.add('playing');
-                    document.getElementById('musicControl').textContent = '🔊';
-                }
-            }, 5000);
         }
     </script>
 </body>
