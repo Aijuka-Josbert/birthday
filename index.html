@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Samantha ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a0033 0%, #2d0052 50%, #1a0033 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ==================== STARS BACKGROUND ==================== */
+        .stars-background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* ==================== OPENING SCREEN ==================== */
+        .opening-screen {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, #1a0033 0%, #2d0052 50%, #1a0033 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: fadeOutScreen 0.8s ease-out 5s forwards;
+        }
+
+        @keyframes fadeOutScreen {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .opening-content {
+            text-align: center;
+        }
+
+        .opening-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            color: #ffb6d9;
+            text-shadow: 0 0 30px rgba(255, 182, 217, 0.6);
+            margin-bottom: 1rem;
+            animation: slideInText 1s ease-out;
+        }
+
+        @keyframes slideInText {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .opening-subtitle {
+            font-size: 1.2rem;
+            color: #e0b0ff;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .open-button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ff9fd4 100%);
+            color: #1a0033;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(255, 182, 217, 0.4);
+            animation: fadeIn 1s ease-out 3s backwards;
+            transition: all 0.3s ease;
+        }
+
+        .open-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 182, 217, 0.8);
+        }
+
+        /* ==================== CONFETTI/PARTICLES ==================== */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 500;
+        }
+
+        @keyframes float-up {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            animation: contentFadeIn 1s ease-out 4.5s forwards;
+        }
+
+        @keyframes contentFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(255, 182, 217, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .samantha-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #ffb6d9;
+            text-shadow: 0 0 40px rgba(255, 182, 217, 0.6), 0 0 80px rgba(255, 182, 217, 0.3);
+            margin-bottom: 2rem;
+            animation: slideInText 1s ease-out;
+        }
+
+        .cake-illustration {
+            font-size: 8rem;
+            margin: 2rem 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .heart, .sparkle {
+            position: absolute;
+            animation: float-slow 6s infinite ease-in-out;
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 1; }
+            50% { transform: translateY(-30px) translateX(10px); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #e0b0ff;
+            max-width: 700px;
+            line-height: 1.6;
+            margin: 2rem auto;
+            font-weight: 300;
+        }
+
+        /* ==================== MESSAGE CARD ==================== */
+        .message-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 182, 217, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 700px;
+            margin: 3rem auto;
+            box-shadow: 0 8px 32px RGB(138, 43, 226, 0.2);
+            animation: slideInUp 1s ease-out 0.5s backwards;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 182, 217, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .message-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #fff;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==================== WISHES SECTION ==================== */
+        .wishes-section {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .wishes-button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #ff9fd4 0%, #e0b0ff 100%);
+            color: #1a0033;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: 0 0 30px rgba(255, 182, 217, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .wishes-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(255, 182, 217, 0.8);
+        }
+
+        .wishes-button:active {
+            transform: scale(0.98);
+        }
+
+        .wish-display {
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .wish-message {
+            font-size: 1.3rem;
+            color: #ffb6d9;
+            font-style: italic;
+            animation: wishFadeIn 0.8s ease-out;
+        }
+
+        @keyframes wishFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==================== GALLERY SECTION ==================== */
+        .gallery-section {
+            padding: 4rem 2rem;
+            background: rgba(255, 182, 217, 0.05);
+            margin: 2rem 0;
+        }
+
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #ffb6d9;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 20px rgba(255, 182, 217, 0.3);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.2), rgba(224, 176, 255, 0.2));
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(138, 43, 226, 0.2);
+            border: 1px solid rgba(255, 182, 217, 0.3);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: slideInUp 1s ease-out backwards;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.6s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.8s; }
+        .gallery-item:nth-child(5) { animation-delay: 1s; }
+
+        .gallery-item:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(255, 182, 217, 0.4);
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.3), rgba(224, 176, 255, 0.3));
+        }
+
+        .gallery-placeholder {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 1.5rem;
+            font-weight: 300;
+        }
+
+        .game-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .game-subtext {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 0.5rem;
+            font-weight: 300;
+        }
+
+        /* ==================== GAME MODAL ==================== */
+        .game-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .game-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(26, 0, 51, 0.98), rgba(45, 0, 82, 0.98));
+            border: 2px solid rgba(255, 182, 217, 0.3);
+            border-radius: 30px;
+            padding: 2.5rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(138, 43, 226, 0.5);
+            animation: slideInUp 0.5s ease-out;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 182, 217, 0.2);
+            border: none;
+            color: #ffb6d9;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 182, 217, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* Game Content Styles */
+        .game-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #ffb6d9;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(255, 182, 217, 0.3);
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            color: #e0b0ff;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-option {
+            background: rgba(255, 182, 217, 0.1);
+            border: 2px solid rgba(255, 182, 217, 0.3);
+            color: #fff;
+            padding: 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 182, 217, 0.2);
+            border-color: rgba(255, 182, 217, 0.6);
+            transform: translateX(10px);
+        }
+
+        .quiz-option.selected {
+            background: rgba(255, 182, 217, 0.4);
+            border-color: #ffb6d9;
+        }
+
+        .click-counter {
+            font-size: 3rem;
+            text-align: center;
+            color: #ffb6d9;
+            margin: 2rem 0;
+            font-weight: bold;
+        }
+
+        .clicker-button {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ff9fd4 100%);
+            border: none;
+            cursor: pointer;
+            font-size: 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.1s ease;
+            box-shadow: 0 10px 30px rgba(255, 182, 217, 0.4);
+        }
+
+        .clicker-button:active {
+            transform: scale(0.9);
+        }
+
+        .fortune-text {
+            font-size: 1.3rem;
+            color: #ffb6d9;
+            text-align: center;
+            padding: 2rem;
+            font-style: italic;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 182, 217, 0.1);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 182, 217, 0.3);
+        }
+
+        .canvas-container {
+            text-align: center;
+        }
+
+        #drawing-canvas {
+            border: 2px solid rgba(255, 182, 217, 0.5);
+            border-radius: 15px;
+            background: rgba(26, 0, 51, 0.5);
+            cursor: crosshair;
+            display: block;
+            margin: 1rem auto;
+        }
+
+        .canvas-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .canvas-btn {
+            padding: 10px 20px;
+            background: rgba(255, 182, 217, 0.2);
+            color: #ffb6d9;
+            border: 2px solid rgba(255, 182, 217, 0.4);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .canvas-btn:hover {
+            background: rgba(255, 182, 217, 0.4);
+            border-color: #ffb6d9;
+        }
+
+        /* ==================== MUSIC CONTROL ==================== */
+        .music-control {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffb6d9 0%, #ff9fd4 100%);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(255, 182, 217, 0.4);
+            transition: all 0.3s ease;
+            z-index: 500;
+            animation: slideInRight 0.5s ease-out 4s backwards;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(255, 182, 217, 0.6);
+        }
+
+        .music-control.playing {
+            background: linear-gradient(135deg, #e0b0ff 0%, #d080ff 100%);
+        }
+
+        #background-music {
+            display: none;
+        }
+
+        /* ==================== FOOTER SECTION ==================== */
+        .footer-section {
+            padding: 4rem 2rem;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(180deg, transparent 0%, rgba(138, 43, 226, 0.1) 100%);
+        }
+
+        .footer-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: #ffb6d9;
+            text-shadow: 0 0 30px rgba(255, 182, 217, 0.5);
+            margin-bottom: 1rem;
+        }
+
+        .footer-subtitle {
+            font-size: 1.2rem;
+            color: #e0b0ff;
+            margin-bottom: 2rem;
+        }
+
+        .footer-stars {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .footer-star {
+            font-size: 2rem;
+            animation: starFade 3s infinite ease-in-out;
+        }
+
+        .footer-star:nth-child(1) { animation-delay: 0s; }
+        .footer-star:nth-child(2) { animation-delay: 0.5s; }
+        .footer-star:nth-child(3) { animation-delay: 1s; }
+        .footer-star:nth-child(4) { animation-delay: 1.5s; }
+        .footer-star:nth-child(5) { animation-delay: 2s; }
+
+        @keyframes starFade {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-50px); }
+        }
+
+        /* ==================== FLOATING HEARTS ==================== */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            animation: heartRise 4s ease-in forwards;
+        }
+
+        @keyframes heartRise {
+            to {
+                transform: translateY(-100vh) translateX(30px) rotate(20deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== SPARKLES ==================== */
+        .sparkle-animation {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: sparkleFloat 3s ease-out forwards;
+        }
+
+        @keyframes sparkleFloat {
+            to {
+                transform: translateY(-50px) translateX(30px);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            .opening-title {
+                font-size: 2.5rem;
+            }
+
+            .opening-subtitle {
+                font-size: 1rem;
+            }
+
+            .samantha-name {
+                font-size: 3rem;
+            }
+
+            .cake-illustration {
+                font-size: 5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .message-card {
+                padding: 2rem;
+                margin: 2rem 1rem;
+            }
+
+            .message-text {
+                font-size: 1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .gallery-title {
+                font-size: 2rem;
+            }
+
+            .footer-title {
+                font-size: 2rem;
+            }
+
+            .footer-subtitle {
+                font-size: 1rem;
+            }
+
+            .music-control {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .opening-title {
+                font-size: 2rem;
+            }
+
+            .samantha-name {
+                font-size: 2rem;
+            }
+
+            .cake-illustration {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .message-card {
+                padding: 1.5rem;
+                margin: 1.5rem 1rem;
+            }
+
+            .message-text {
+                font-size: 0.95rem;
+                line-height: 1.6;
+            }
+
+            .wishes-button,
+            .open-button {
+                font-size: 1rem;
+                padding: 12px 30px;
+            }
+
+            .wish-message {
+                font-size: 1.1rem;
+            }
+
+            .gallery-title {
+                font-size: 1.5rem;
+            }
+
+            .footer-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars Background -->
+    <div class="stars-background" id="starsBackground"></div>
+
+    <!-- Opening Screen -->
+    <div class="opening-screen">
+        <div class="opening-content">
+            <h1 class="opening-title">Happy Birthday Samantha ✨</h1>
+            <p class="opening-subtitle">May 8th: The day the world became a better place because YOU were born! 🎂💕</p>
+            <button class="open-button" onclick="openSurprise()">Open Your Surprise</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="floating-elements" id="floatingElements"></div>
+            <h2 class="samantha-name">Samantha</h2>
+            <div class="cake-illustration">🎂</div>
+            <p class="hero-subtitle">🗓️ May 8th: The day an amazing human was born! We celebrate YOU today! 💖</p>
+
+            <!-- Message Card -->
+            <div class="message-card">
+                <p class="message-text">
+                    Happy Birthday to the most amazing person born on May 8th! 🌟 
+                    <br><br>
+                    Samantha, you're not just one year older today—you're one year more fabulous, wiser, and absolutely incredible! 😊 
+                    <br><br>
+                    May all your dreams come true, may your coffee always be hot (unless it's iced coffee), and may you always find reasons to smile as beautiful as you are. Keep being the wonderful, kind-hearted, absolutely perfect person you are. The world is lucky to have you! 💕✨
+                </p>
+            </div>
+        </section>
+
+        <!-- Wishes Section -->
+        <section class="wishes-section">
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; color: #ffb6d9; text-shadow: 0 0 20px rgba(255, 182, 217, 0.3); margin-bottom: 1rem;">🌟 May 8th Wishes for Samantha</h3>
+            <button class="wishes-button" onclick="displayWish()">Click for a Birthday Wish</button>
+            <div class="wish-display" id="wishDisplay"></div>
+        </section>
+
+        <!-- Interactive Games Section -->
+        <section class="gallery-section">
+            <h3 class="gallery-title">🎁 May 8th Fun & Games 🎁</h3>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openBirthdayTrivia()">
+                    <div class="game-content">
+                        <p class="gallery-placeholder">🎯<br>Birthday Trivia Quiz</p>
+                        <p class="game-subtext">Test your knowledge!</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openConfettiGame()">
+                    <div class="game-content">
+                        <p class="gallery-placeholder">🎉<br>Tap the Confetti</p>
+                        <p class="game-subtext">Click for fun!</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openFortuneTeller()">
+                    <div class="game-content">
+                        <p class="gallery-placeholder">🔮<br>Fortune Teller</p>
+                        <p class="game-subtext">Discover your fortune!</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openHeartClicker()">
+                    <div class="game-content">
+                        <p class="gallery-placeholder">💖<br>Heart Clicker</p>
+                        <p class="game-subtext">Spread the love!</p>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openNameArt()">
+                    <div class="game-content">
+                        <p class="gallery-placeholder">🎨<br>Create Art</p>
+                        <p class="game-subtext">Draw on canvas!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal Popup for Games -->
+        <div id="game-modal" class="game-modal" onclick="closeGameModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <button class="close-modal" onclick="closeGameModal()">✕</button>
+                <div id="game-container"></div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <section class="footer-section">
+            <h3 class="footer-title">🎊 Samantha's May 8th Achievements 🎊</h3>
+            <div style="text-align: center; margin: 2rem auto; max-width: 700px;">
+                <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Born: May 8th</p>
+                <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Made the world better: Annually</p>
+                <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Awesomeness level: Off the charts! 📈</p>
+                <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Smile rating: 10/10 (and counting!)</p>
+                <p style="color: #e0b0ff; margin: 1rem 0; font-size: 1.1rem;">✅ Kindness meter: Unlimited 💖</p>
+            </div>
+            <h3 class="footer-title">Made with care for Samantha 💖</h3>
+            <p class="footer-subtitle">May your day be as beautiful as your smile, as amazing as your heart, and filled with cake! 🎂✨</p>
+            <div class="footer-stars">
+                <span class="footer-star">⭐</span>
+                <span class="footer-star">🎂</span>
+                <span class="footer-star">💝</span>
+                <span class="footer-star">🌟</span>
+                <span class="footer-star">⭐</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- Music Control -->
+    <button class="music-control" id="musicControl" onclick="toggleMusic()">🎵</button>
+    <audio id="background-music" loop autoplay>
+        <source src="./music/Kygo - Happy Birthday (ft. John Legend).mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ==================== STARS CREATION ====================
+        function createStars() {
+            const starsContainer = document.getElementById('starsBackground');
+            const starCount = 100;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // ==================== OPENING ANIMATION ====================
+        function openSurprise() {
+            const openingScreen = document.querySelector('.opening-screen');
+            openingScreen.style.animation = 'fadeOutScreen 0.8s ease-out forwards';
+
+            // Create particles
+            createConfetti();
+
+            // Enable music after opening
+            setTimeout(() => {
+                const audio = document.getElementById('background-music');
+                if (audio) {
+                    audio.volume = 0.3;
+                    audio.play().catch(e => console.log('Autoplay prevented:', e));
+                }
+            }, 500);
+        }
+
+        // ==================== CONFETTI PARTICLES ====================
+        function createConfetti() {
+            const particleCount = 30;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = ['✨', '💝', '🎉', '💖', '⭐'][Math.floor(Math.random() * 5)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = '50%';
+                particle.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+                particle.style.animation = `float-up ${2 + Math.random() * 2}s ease-out forwards`;
+                particle.style.opacity = Math.random() * 0.7 + 0.3;
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 4000);
+            }
+        }
+
+        // ==================== FLOATING ELEMENTS ====================
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const hearts = ['❤️', '💕', '💖'];
+            const sparkles = ['✨', '🌟', '💫'];
+
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.fontSize = Math.random() * 1.5 + 1.5 + 'rem';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.animation = `float-slow ${4 + Math.random() * 2}s infinite ease-in-out`;
+                container.appendChild(heart);
+            }
+
+            // Create floating sparkles
+            for (let i = 0; i < 12; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.fontSize = Math.random() * 1 + 0.8 + 'rem';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animation = `float-slow ${3 + Math.random() * 2}s infinite ease-in-out`;
+                container.appendChild(sparkle);
+            }
+        }
+
+        // ==================== MOUSE SPARKLES ====================
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.95) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle-animation';
+                sparkle.textContent = ['✨', '💫', '🌟'][Math.floor(Math.random() * 3)];
+                sparkle.style.left = e.clientX + 'px';
+                sparkle.style.top = e.clientY + 'px';
+                sparkle.style.fontSize = Math.random() * 1 + 1 + 'rem';
+                sparkle.style.animation = `sparkleFloat ${2}s ease-out forwards`;
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        });
+
+        // ==================== RANDOM WISHES ====================
+        const wishes = [
+            "🎂 May all your dreams come true, Samantha!",
+            "💖 You deserve ALL the happiness in the world (and all the cake too!).",
+            "✨ Your smile can light up any room... and satellite! 🛰️",
+            "🌟 May THIS year be your best one yet (good luck topping the last one!).",
+            "👑 Keep shining and being absolutely fabulous, your majesty!",
+            "🌍 You make the world brighter just by being in it (NASA confirmed!).",
+            "🎉 Born on May 8th = automatic coolness! It's scientific! 🔬",
+            "💝 Thanks for making the world better since May 8th!",
+            "😊 You're so awesome, even your birthday cake is jealous!",
+            "🎊 May your birthday be as sweet as you are!"
+        ];
+
+        let lastWishIndex = -1;
+
+        function displayWish() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * wishes.length);
+            } while (randomIndex === lastWishIndex && wishes.length > 1);
+            lastWishIndex = randomIndex;
+
+            const wishDisplay = document.getElementById('wishDisplay');
+            const wish = document.createElement('div');
+            wish.className = 'wish-message';
+            wish.textContent = wishes[randomIndex];
+            wishDisplay.innerHTML = '';
+            wishDisplay.appendChild(wish);
+
+            // Create floating hearts
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const floatingHeart = document.createElement('div');
+                    floatingHeart.className = 'floating-heart';
+                    floatingHeart.textContent = '💖';
+                    floatingHeart.style.left = Math.random() * 100 + '%';
+                    floatingHeart.style.top = window.innerHeight + 'px';
+                    floatingHeart.style.animation = `heartRise ${3 + i * 0.2}s ease-in forwards`;
+                    document.body.appendChild(floatingHeart);
+
+                    setTimeout(() => floatingHeart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        // ==================== MUSIC CONTROL ====================
+        let isPlaying = false;
+
+        function toggleMusic() {
+            const audio = document.getElementById('background-music');
+            const control = document.getElementById('musicControl');
+
+            if (isPlaying) {
+                audio.pause();
+                control.classList.remove('playing');
+                control.textContent = '🎵';
+            } else {
+                audio.play().catch(e => console.log('Autoplay prevented:', e));
+                control.classList.add('playing');
+                control.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // ==================== GAME MODAL CONTROL ====================
+        function openGameModal() {
+            document.getElementById('game-modal').classList.add('active');
+        }
+
+        function closeGameModal(event) {
+            if (!event || event.target.id === 'game-modal') {
+                document.getElementById('game-modal').classList.remove('active');
+                document.getElementById('game-container').innerHTML = '';
+            }
+        }
+
+        // ==================== BIRTHDAY TRIVIA QUIZ ====================
+        const triviaQuestions = [
+            {
+                question: "On May 8th, what amazing person was born?",
+                options: ["Someone super cool", "Samantha (our birthday star! ⭐)", "A regular person", "No one special"],
+                correct: 1
+            },
+            {
+                question: "What does May 8th stand for?",
+                options: ["May be boring", "Most Awesome Year-rounder", "Majorly Awesome Being", "All of the above!"],
+                correct: 2
+            },
+            {
+                question: "How many people can say they share a birthday with Samantha?",
+                options: ["Millions (lucky them!)", "Billions", "Everyone should", "Nobody else matters! 💕"],
+                correct: 0
+            },
+            {
+                question: "What's Samantha's superpower?",
+                options: ["Being too nice", "Making everyone smile", "All of the above", "Can't list them all!"],
+                correct: 3
+            },
+            {
+                question: "If Samantha were a month, she'd be May because...",
+                options: ["Springtime happiness", "Perfect temperature", "Blooming beautiful", "All TRUE! 🌸"],
+                correct: 3
+            },
+            {
+                question: "What was the best thing about May 8th?",
+                options: ["The weather", "The date", "When Samantha was born! 🎂", "Tough choice!"],
+                correct: 2
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function openBirthdayTrivia() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            openGameModal();
+            displayTrivia();
+        }
+
+        function displayTrivia() {
+            const container = document.getElementById('game-container');
+            const question = triviaQuestions[currentQuizIndex];
+
+            let html = `
+                <h2 class="game-title">🎯 May 8th Trivia</h2>
+                <p style="text-align: center; color: #e0b0ff; margin-bottom: 1rem; font-size: 0.9rem;">Test your Samantha knowledge! 😄</p>
+                <p class="quiz-question">${question.question}</p>
+                <div class="quiz-options">
+            `;
+
+            question.options.forEach((option, index) => {
+                html += `<button class="quiz-option" onclick="answerTrivia(${index})">${option}</button>`;
+            });
+
+            html += `</div><p style="text-align: center; color: #e0b0ff;">Question ${currentQuizIndex + 1}/${triviaQuestions.length}</p>`;
+
+            container.innerHTML = html;
+        }
+
+        function answerTrivia(selectedIndex) {
+            if (selectedIndex === triviaQuestions[currentQuizIndex].correct) {
+                quizScore++;
+                createConfetti();
+            }
+
+            currentQuizIndex++;
+
+            if (currentQuizIndex < triviaQuestions.length) {
+                displayTrivia();
+            } else {
+                showTriviaResult();
+            }
+        }
+
+        function showTriviaResult() {
+            const container = document.getElementById('game-container');
+            const percentage = Math.round((quizScore / triviaQuestions.length) * 100);
+
+            let message = "Amazing! 🌟 You KNOW Samantha!";
+            let emoji = "👑";
+            if (percentage < 40) message = "Keep learning about our May 8th queen! 📚";
+            else if (percentage < 60) message = "Good job! You're becoming a Samantha expert! 💪";
+            else if (percentage < 85) message = "Excellent! You know her well! 🎉";
+
+            container.innerHTML = `
+                <h2 class="game-title">Quiz Complete!</h2>
+                <div style="text-align: center;">
+                    <p style="font-size: 3rem; color: #ffb6d9; margin: 2rem 0;">${quizScore}/${triviaQuestions.length}</p>
+                    <p style="font-size: 1.5rem; color: #e0b0ff; margin-bottom: 2rem;">${emoji} ${message}</p>
+                    <p style="font-size: 0.9rem; color: #e0b0ff; margin-bottom: 2rem;">May 8th: Celebrating awesome since forever! ✨</p>
+                    <button class="wishes-button" onclick="openBirthdayTrivia()" style="margin-top: 1rem;">Try Again</button>
+                </div>
+            `;
+        }
+
+        // ==================== CONFETTI GAME ====================
+        function openConfettiGame() {
+            openGameModal();
+            const container = document.getElementById('game-container');
+            let clicks = 0;
+
+            container.innerHTML = `
+                <h2 class="game-title">🎉 Celebrate May 8th!</h2>
+                <p style="text-align: center; color: #e0b0ff; margin-bottom: 1.5rem;">Click to celebrate Samantha's birthday! The more you click, the more confetti falls (fair warning: it might be too much! 😄)</p>
+                <div class="click-counter" id="click-count">0</div>
+                <button class="clicker-button" onclick="incrementConfetti()">🎉</button>
+                <p style="text-align: center; color: #e0b0ff; margin-top: 2rem; font-size: 0.9rem;">Pro tip: Spam click for MAXIMUM celebration! 🚀</p>
+            `;
+
+            window.currentConfettiClicks = clicks;
+        }
+
+        function incrementConfetti() {
+            window.currentConfettiClicks++;
+            document.getElementById('click-count').textContent = window.currentConfettiClicks;
+
+            for (let i = 0; i < 5; i++) {
+                createConfetti();
+            }
+
+            // Add bounce animation
+            const button = event.target.closest('.clicker-button');
+            if (button) {
+                button.style.animation = 'none';
+                setTimeout(() => {
+                    button.style.animation = 'bounce 0.5s ease-out';
+                }, 10);
+            }
+        }
+
+        // ==================== FORTUNE TELLER ====================
+        const fortunes = [
+            "✨ Your smile will brighten someone's day today (and every day!).",
+            "🌟 An amazing adventure awaits you this year! 🗺️",
+            "💝 Your kindness will come back ten-fold (karma loves you!).",
+            "🎉 This WILL be your best year yet (facts only!).",
+            "💖 True happiness is already yours—you just haven't unwrapped it!",
+            "🌈 You're going to accomplish something incredible.",
+            "✨ May 8th babies are scientifically proven to be awesome. 🧪",
+            "🎂 Every moment with you is a celebration!",
+            "💫 You're destined for greatness (no pressure! 😄).",
+            "🌸 Your dreams are about to come true (prepare yourself!).",
+            "🎁 A wonderful surprise is on its way (you deserve it!).",
+            "👑 You're not just special—you're EXTRA special!",
+            "🌺 Love and happiness literally follow you around.",
+            "⭐ The best is DEFINITELY yet to come.",
+            "💎 You shine brighter than diamonds (and diamonds are forever!).",
+            "🚀 Samantha: Powered by awesomeness since May 8th!",
+            "🎪 No fortune can measure your worth—you're priceless!",
+            "🦄 May 8th people are either magical or... definitely magical!",
+            "🎨 Your life is a masterpiece (keep painting beauty!).",
+            "🍀 Luck? Nah, your success is all about skill and heart! 💕"
+        ];
+
+        function openFortuneTeller() {
+            openGameModal();
+            const container = document.getElementById('game-container');
+
+            container.innerHTML = `
+                <h2 class="game-title">🔮 May 8th Fortune Teller</h2>
+                <p style="text-align: center; color: #e0b0ff; margin-bottom: 2rem;">The crystal ball knows your May 8th destiny... Click to reveal! ✨</p>
+                <button class="clicker-button" onclick="revealFortune()" style="margin-bottom: 2rem;">🔮</button>
+                <div class="fortune-text" id="fortune-display" style="display: none;">Your fortune awaits...</div>
+            `;
+        }
+
+        function revealFortune() {
+            const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+            const display = document.getElementById('fortune-display');
+            display.style.display = 'flex';
+            display.textContent = fortune;
+            display.style.animation = 'none';
+            setTimeout(() => {
+                display.style.animation = 'wishFadeIn 0.8s ease-out';
+            }, 10);
+            createConfetti();
+        }
+
+        // ==================== HEART CLICKER GAME ====================
+        function openHeartClicker() {
+            openGameModal();
+            const container = document.getElementById('game-container');
+            let heartCount = 0;
+
+            container.innerHTML = `
+                <h2 class="game-title">💖 Send Love to Samantha</h2>
+                <p style="text-align: center; color: #e0b0ff; margin-bottom: 1.5rem;">Each click sends love and celebrates her May 8th birthday! 🎂</p>
+                <div class="click-counter" id="heart-count">0 💖</div>
+                <button class="clicker-button" onclick="incrementHearts()" style="background: linear-gradient(135deg, #ff9fd4 0%, #e0b0ff 100%);">💖</button>
+                <p style="text-align: center; color: #e0b0ff; margin-top: 2rem; font-size: 0.9rem;">Samantha deserves ALL the love! 💕✨</p>
+            `;
+
+            window.currentHeartCount = heartCount;
+        }
+
+        function incrementHearts() {
+            window.currentHeartCount++;
+            document.getElementById('heart-count').textContent = window.currentHeartCount + ' 💖';
+
+            // Create floating hearts
+            for (let i = 0; i < 3; i++) {
+                const floatingHeart = document.createElement('div');
+                floatingHeart.className = 'floating-heart';
+                floatingHeart.textContent = '💖';
+                floatingHeart.style.left = Math.random() * 100 + '%';
+                floatingHeart.style.top = window.innerHeight + 'px';
+                floatingHeart.style.animation = `heartRise ${2 + i * 0.2}s ease-in forwards`;
+                document.body.appendChild(floatingHeart);
+
+                setTimeout(() => floatingHeart.remove(), 3000);
+            }
+        }
+
+        // ==================== CANVAS ART GAME ====================
+        let isDrawing = false;
+        let canvas, ctx;
+
+        function openNameArt() {
+            openGameModal();
+            const container = document.getElementById('game-container');
+
+            container.innerHTML = `
+                <h2 class="game-title">🎨 Draw for Samantha</h2>
+                <div class="canvas-container">
+                    <p style="color: #e0b0ff; margin-bottom: 1rem;">Create a masterpiece for the May 8th queen! 👑 (She'll love it, we promise!)</p>
+                    <canvas id="drawing-canvas" width="500" height="300"></canvas>
+                    <div class="canvas-buttons">
+                        <button class="canvas-btn" onclick="clearCanvas()">🗑️ Oops, clear!</button>
+                        <button class="canvas-btn" onclick="downloadCanvas()">💾 Save & Share</button>
+                    </div>
+                    <p style="color: #e0b0ff; margin-top: 1rem; font-size: 0.85rem;">💡 Tip: Your artistic creation will make Samantha smile! 😊</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                setupCanvas();
+            }, 100);
+        }
+
+        function setupCanvas() {
+            canvas = document.getElementById('drawing-canvas');
+            if (!canvas) return;
+
+            ctx = canvas.getContext('2d');
+
+            // Set canvas dimensions properly
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = 500;
+            canvas.height = 300;
+
+            // Set draw color
+            ctx.strokeStyle = '#ffb6d9';
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const rect = canvas.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+            });
+
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+                ctx.stroke();
+            });
+
+            canvas.addEventListener('mouseup', () => isDrawing = false);
+            canvas.addEventListener('mouseout', () => isDrawing = false);
+
+            // Touch support
+            canvas.addEventListener('touchstart', (e) => {
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                isDrawing = true;
+                ctx.beginPath();
+                ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
+            });
+
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const touch = e.touches[0];
+                const rect = canvas.getBoundingClientRect();
+                ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+                ctx.stroke();
+                e.preventDefault();
+            });
+
+            canvas.addEventListener('touchend', () => isDrawing = false);
+        }
+
+        function clearCanvas() {
+            if (!canvas) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function downloadCanvas() {
+            const link = document.createElement('a');
+            link.download = 'birthday-art.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        // ==================== EXTRA INTERACTIVE ANIMATIONS ====================
+        
+        // Rainbow Text Effect
+        function createRainbowEffect(x, y) {
+            const rainbowTexts = ['✨', '💖', '🌟', '💫', '🎉'];
+            const colors = ['#ffb6d9', '#e0b0ff', '#ff9fd4', '#d080ff', '#ffb6d9'];
+
+            for (let i = 0; i < 8; i++) {
+                const text = document.createElement('div');
+                text.textContent = rainbowTexts[Math.floor(Math.random() * rainbowTexts.length)];
+                text.style.position = 'fixed';
+                text.style.left = x + 'px';
+                text.style.top = y + 'px';
+                text.style.fontSize = Math.random() * 1.5 + 1.5 + 'rem';
+                text.style.color = colors[i % colors.length];
+                text.style.pointerEvents = 'none';
+                text.style.zIndex = '600';
+                text.style.animation = `float-up ${2 + Math.random()}s ease-out forwards`;
+                text.style.textShadow = `0 0 10px ${colors[i % colors.length]}`;
+                document.body.appendChild(text);
+
+                setTimeout(() => text.remove(), 3000);
+            }
+        }
+
+        // Click anywhere for double-click effect bonus
+        let lastClickTime = 0;
+        document.addEventListener('click', (e) => {
+            const currentTime = new Date().getTime();
+            if (currentTime - lastClickTime < 300) {
+                // Double click detected
+                createRainbowEffect(e.clientX, e.clientY);
+            }
+            lastClickTime = currentTime;
+        });
+
+        // Keyboard shortcuts for fun
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && e.target === document.body) {
+                e.preventDefault();
+                for (let i = 0; i < 15; i++) {
+                    createConfetti();
+                }
+            }
+            if (e.key === 's' || e.key === 'S') {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const sparkle = document.createElement('div');
+                        sparkle.textContent = '✨';
+                        sparkle.style.position = 'fixed';
+                        sparkle.style.left = Math.random() * window.innerWidth + 'px';
+                        sparkle.style.top = Math.random() * window.innerHeight + 'px';
+                        sparkle.style.fontSize = '2rem';
+                        sparkle.style.pointerEvents = 'none';
+                        sparkle.style.zIndex = '600';
+                        sparkle.style.animation = 'float-up 2s ease-out forwards';
+                        document.body.appendChild(sparkle);
+                        setTimeout(() => sparkle.remove(), 2000);
+                    }, i * 50);
+                }
+            }
+            // May 8th Easter egg!
+            if (e.key === '8' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                alert('🎂 You found the May 8th Easter Egg! 🎂\n\nSamantha is EXTRA special on May 8th!\n\nConfetti incoming... 🎉');
+                for (let i = 0; i < 50; i++) {
+                    createConfetti();
+                }
+            }
+            // Samantha tribute
+            if (e.key === 'c' && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                console.log('%c🎂 HAPPY BIRTHDAY SAMANTHA! 🎂', 'font-size: 20px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+                console.log('%cMay 8th: The day the world got better! ✨', 'font-size: 16px; color: #e0b0ff;');
+            }
+        });
+
+        // ==================== INITIALIZE PAGE ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            createStars();
+            createFloatingElements();
+            
+            // Fun console message
+            console.log('%c🎂 WELCOME TO SAMANTHA\'S MAY 8TH BIRTHDAY! 🎂', 'font-size: 18px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+            console.log('%cPress Ctrl+8 for a special surprise! 🎉', 'font-size: 14px; color: #e0b0ff;');
+            console.log('%cMay 8th: The day awesome was invented! ✨', 'font-size: 14px; color: #ffb6d9;');
+            
+            // Auto-load music after opening animation completes
+            setTimeout(() => {
+                const audio = document.getElementById('background-music');
+                if (audio) {
+                    audio.volume = 0.3;
+                    audio.play().catch(e => {
+                        console.log('Autoplay prevented, user interaction required');
+                        // If autoplay fails, play on first interaction
+                        document.addEventListener('click', function autoPlayOnClick() {
+                            audio.play().catch(err => console.log('Play failed:', err));
+                            document.removeEventListener('click', autoPlayOnClick);
+                        }, { once: true });
+                    });
+                    isPlaying = true;
+                    document.getElementById('musicControl').classList.add('playing');
+                    document.getElementById('musicControl').textContent = '🔊';
+                }
+            }, 5000);
+        });
+
+        // Auto-initialize on page load if DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => {
+                createStars();
+                createFloatingElements();
+                
+                console.log('%c🎂 WELCOME TO SAMANTHA\'S MAY 8TH BIRTHDAY! 🎂', 'font-size: 18px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+                console.log('%cPress Ctrl+8 for a special surprise! 🎉', 'font-size: 14px; color: #e0b0ff;');
+            });
+        } else {
+            createStars();
+            createFloatingElements();
+            
+            console.log('%c🎂 WELCOME TO SAMANTHA\'S MAY 8TH BIRTHDAY! 🎂', 'font-size: 18px; color: #ffb6d9; font-weight: bold; text-shadow: 0 0 10px rgba(255, 182, 217, 0.8);');
+            console.log('%cPress Ctrl+8 for a special surprise! 🎉', 'font-size: 14px; color: #e0b0ff;');
+            console.log('%cMay 8th: The day awesome was invented! ✨', 'font-size: 14px; color: #ffb6d9;');
+            
+            setTimeout(() => {
+                const audio = document.getElementById('background-music');
+                if (audio) {
+                    audio.volume = 0.3;
+                    audio.play().catch(e => {
+                        console.log('Autoplay prevented, user interaction required');
+                        document.addEventListener('click', function autoPlayOnClick() {
+                            audio.play().catch(err => console.log('Play failed:', err));
+                            document.removeEventListener('click', autoPlayOnClick);
+                        }, { once: true });
+                    });
+                    isPlaying = true;
+                    document.getElementById('musicControl').classList.add('playing');
+                    document.getElementById('musicControl').textContent = '🔊';
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
